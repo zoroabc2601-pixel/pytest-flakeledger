@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-flakeledger"
+version = "0.1.1"
+description = "pytest plugin that manages flaky-test quarantine as a committed ledger with owner, reason, issue link, expiry date, and healed detection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zoro" }]
+keywords = ["pytest", "flaky", "quarantine", "testing", "ci"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["pytest>=7"]
+
+[project.entry-points.pytest11]
+flakeledger = "pytest_flakeledger.plugin"
+
+[project.scripts]
+flakeledger = "pytest_flakeledger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zoroabc2601-pixel/pytest-flakeledger"
+Repository = "https://github.com/zoroabc2601-pixel/pytest-flakeledger"
+Issues = "https://github.com/zoroabc2601-pixel/pytest-flakeledger/issues"
+Changelog = "https://github.com/zoroabc2601-pixel/pytest-flakeledger/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytest_flakeledger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
